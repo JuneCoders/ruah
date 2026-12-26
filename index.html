@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruah Ida Joy · A Little Miracle</title>
 
+<!-- ===== FAVICON / TAB ICON SET ===== -->
+<!-- SVG favicon (modern browsers) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e56b93'/%3E%3Cstop offset='1' stop-color='%23d4a24e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- PNG favicons (fallback for older browsers) -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e56b93'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.5' fill='%23e56b93'/%3E%3Ctext x='8' y='11.5' font-size='9' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- Apple Touch Icon (iOS home screen) -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e56b93'/%3E%3Cstop offset='1' stop-color='%23d4a24e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='125' font-size='100' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- Android / PWA manifest icon support -->
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Ruah%20Ida%20Joy%22%2C%22short_name%22%3A%22Ruah%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520100%2520100%2527%253E%253Ccircle%2520cx%253D%252750%2527%2520cy%253D%252750%2527%2520r%253D%252748%2527%2520fill%253D%2527%2523e56b93%2527%252F%253E%253Ctext%2520x%253D%252750%2527%2520y%253D%252768%2527%2520font-size%253D%252752%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523fff%2527%2520font-family%253D%2527Georgia%252Cserif%2527%2520font-weight%253D%2527bold%2527%253ER%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%2C%22theme_color%22%3A%22%23e56b93%22%2C%22background_color%22%3A%22%23ffe8f0%22%2C%22display%22%3A%22standalone%22%7D">
+
+<!-- Theme color for mobile browsers -->
+<meta name="theme-color" content="#e56b93">
+<meta name="msapplication-TileColor" content="#e56b93">
+<meta name="msapplication-TileImage" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23e56b93'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -81,9 +100,7 @@
     color: var(--gold);
     margin: 10px 0;
   }
-  .icon-row i {
-    animation: bob 3s ease-in-out infinite;
-  }
+  .icon-row i { animation: bob 3s ease-in-out infinite; }
   .icon-row i:nth-child(2) { animation-delay: .4s; }
   .icon-row i:nth-child(3) { animation-delay: .8s; }
   .icon-row i:nth-child(4) { animation-delay: 1.2s; }
@@ -119,16 +136,13 @@
   }
   #start h2::after { display: none; }
 
-  /* sparkle icons above the hands */
   .sparkle-row {
     display: flex;
     gap: 22px;
     font-size: 1.3rem;
     color: var(--gold);
   }
-  .sparkle-row i {
-    animation: twinkle 1.8s ease-in-out infinite;
-  }
+  .sparkle-row i { animation: twinkle 1.8s ease-in-out infinite; }
   .sparkle-row i:nth-child(2) { animation-delay: .6s; color: var(--rose); }
   .sparkle-row i:nth-child(3) { animation-delay: 1.2s; }
   @keyframes twinkle {
@@ -235,7 +249,6 @@
   }
   .hero img.fade { opacity: 0; }
 
-  /* floating heart badge on hero */
   .hero-badge {
     position: absolute;
     top: -14px;
@@ -449,7 +462,6 @@
     z-index: 15;
     animation: float linear forwards;
     will-change: transform;
-    color: var(--rose);
     display: grid;
     place-items: center;
     width: 2.2em;
