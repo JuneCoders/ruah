@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruah Ida Joy · A Little Miracle</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome 6 CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root {
+    --ink: #3e2547;
+    --rose: #e56b93;
+    --blush: #ffe8f0;
+    --lilac: #ede4ff;
+    --cream: #fff9f0;
+    --gold: #d4a24e;
+    --gold-light: #f3d9a4;
+    --shadow: 0 18px 40px -12px rgba(62,37,71,.22);
+    --shadow-soft: 0 8px 24px -8px rgba(62,37,71,.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--ink);
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: linear-gradient(145deg, var(--blush) 0%, var(--lilac) 35%, var(--cream) 70%, var(--blush) 100%);
+    background-size: 400% 400%;
+    animation: sky 18s ease infinite;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @keyframes sky {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* ----- typography ----- */
+  h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  h1 {
+    font-size: clamp(3.4rem, 14vw, 8rem);
+    color: var(--rose);
+    letter-spacing: -.02em;
+    text-shadow: 0 2px 0 #fff, 0 8px 30px rgba(229,107,147,.25);
+  }
+  h2 {
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    margin: 72px 0 28px;
+    position: relative;
+    display: inline-block;
+  }
+  h2::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+  }
+
+  /* ----- decorative icon row ----- */
+  .icon-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin: 10px 0;
+  }
+  .icon-row i {
+    animation: bob 3s ease-in-out infinite;
+  }
+  .icon-row i:nth-child(2) { animation-delay: .4s; }
+  .icon-row i:nth-child(3) { animation-delay: .8s; }
+  .icon-row i:nth-child(4) { animation-delay: 1.2s; }
+  .icon-row i:nth-child(5) { animation-delay: 1.6s; }
+  @keyframes bob {
+    50% { transform: translateY(-6px); }
+  }
+
+  /* ----- intro overlay ----- */
+  #start {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px;
+    z-index: 10;
+    transition: opacity 1s cubic-bezier(.4,0,.2,1), transform 1s cubic-bezier(.4,0,.2,1);
+    background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.55), transparent 70%);
+  }
+  #start.gone {
+    opacity: 0;
+    transform: scale(1.5);
+    pointer-events: none;
+  }
+  #start h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--ink);
+    letter-spacing: .02em;
+  }
+  #start h2::after { display: none; }
+
+  /* sparkle icons above the hands */
+  .sparkle-row {
+    display: flex;
+    gap: 22px;
+    font-size: 1.3rem;
+    color: var(--gold);
+  }
+  .sparkle-row i {
+    animation: twinkle 1.8s ease-in-out infinite;
+  }
+  .sparkle-row i:nth-child(2) { animation-delay: .6s; color: var(--rose); }
+  .sparkle-row i:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes twinkle {
+    50% { opacity: .35; transform: scale(.8) rotate(15deg); }
+  }
+
+  #hands {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    width: min(82vw, 400px);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  #hands:hover { transform: scale(1.05); }
+  #hands:active { transform: scale(.96); }
+  #hands svg {
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 18px 26px rgba(229,107,147,.28));
+  }
+  .hand {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: wave 2.2s ease-in-out infinite;
+  }
+  .right { animation-delay: -1.1s; }
+  @keyframes wave {
+    50% { transform: rotate(10deg) translateY(-10px); }
+  }
+  .tap {
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: .8;
+    animation: pulse 1.6s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tap i { color: var(--rose); }
+  @keyframes pulse {
+    50% { opacity: .45; transform: scale(.97); }
+  }
+
+  /* ----- main ----- */
+  main {
+    display: none;
+    padding: 48px 16px 80px;
+    max-width: 1040px;
+    margin: auto;
+  }
+  main.show {
+    display: block;
+    animation: rise 1.2s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(64px); }
+  }
+
+  .date {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .date i { font-size: .9em; }
+
+  /* ----- hero ----- */
+  .hero {
+    width: fit-content;
+    max-width: min(92vw, 440px);
+    margin: 28px auto;
+    padding: 8px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--rose), var(--gold), #b79cf5, var(--rose));
+    background-size: 300% 300%;
+    animation: sky 6s ease infinite;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 52px;
+    border: 1px solid rgba(255,255,255,.6);
+    pointer-events: none;
+  }
+  .hero img {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    border-radius: 34px;
+    border: 6px solid #fff;
+    transition: opacity .6s ease;
+  }
+  .hero img.fade { opacity: 0; }
+
+  /* floating heart badge on hero */
+  .hero-badge {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-soft);
+    color: var(--rose);
+    font-size: 1.2rem;
+    animation: beat 1.6s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes beat {
+    50% { transform: scale(1.12); }
+  }
+
+  /* ----- age badges ----- */
+  .age {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 26px;
+  }
+  .age div {
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(8px);
+    border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%;
+    width: 108px;
+    height: 120px;
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255,255,255,.9);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+  }
+  .age div:hover { transform: translateY(-6px) scale(1.04); }
+  .age div i {
+    font-size: .85rem;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  .age b {
+    font-size: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .age span {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .65;
+  }
+
+  /* ----- photo wall ----- */
+  .wall {
+    columns: 3 230px;
+    column-gap: 22px;
+    margin-top: 12px;
+  }
+  .wall figure {
+    break-inside: avoid;
+    background: #fff;
+    padding: 10px 10px 24px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(50px) rotate(-6deg);
+    transition: opacity .8s cubic-bezier(.22,1,.36,1),
+                transform .8s cubic-bezier(.22,1,.36,1),
+                box-shadow .35s ease;
+    position: relative;
+  }
+  .wall figure::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(62,37,71,.06);
+    pointer-events: none;
+  }
+  .wall figure.in {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+  .wall figure.in:nth-child(even) { transform: rotate(2.5deg); }
+  .wall figure.in:nth-child(3n) { transform: rotate(-1deg); }
+  .wall figure.in:hover {
+    transform: scale(1.05) rotate(0deg);
+    box-shadow: 0 24px 48px -14px rgba(62,37,71,.32);
+    z-index: 2;
+  }
+  .wall img {
+    width: 100%;
+    display: block;
+    border-radius: 6px;
+  }
+  .wall figure .zoom-hint {
+    position: absolute;
+    bottom: 6px;
+    right: 10px;
+    font-size: .75rem;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .wall figure:hover .zoom-hint { opacity: 1; }
+
+  /* ----- wish ----- */
+  .wish {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    line-height: 1.75;
+    max-width: 36rem;
+    margin: 8px auto 0;
+    color: var(--ink);
+    position: relative;
+    padding: 0 20px;
+  }
+  .wish::before,
+  .wish::after {
+    content: '\f10d';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    position: absolute;
+    line-height: 1;
+  }
+  .wish::before { top: -12px; left: -6px; }
+  .wish::after {
+    content: '\f10e';
+    bottom: -28px;
+    right: -6px;
+  }
+
+  /* ----- buttons ----- */
+  button.more {
+    margin-top: 40px;
+    font: 600 .95rem 'Quicksand', sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, var(--ink), #6b3f7a);
+    border: 0;
+    border-radius: 50px;
+    padding: 16px 34px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px -8px rgba(62,37,71,.45);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  button.more:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 34px -8px rgba(62,37,71,.55);
+  }
+  button.more:active { transform: translateY(0) scale(.97); }
+  button.more i { font-size: 1rem; }
+
+  /* ----- lightbox ----- */
+  #big {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,14,38,.92);
+    backdrop-filter: blur(6px);
+    display: none;
+    place-items: center;
+    z-index: 20;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  #big.on { display: grid; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } }
+  #big img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 16px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);
+    animation: zoomIn .4s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes zoomIn {
+    from { opacity: 0; transform: scale(.92); }
+  }
+  #big .close-hint {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    color: #fff;
+    font-size: 1.4rem;
+    opacity: .7;
+  }
+
+  /* ----- floating icons ----- */
+  .f {
+    position: fixed;
+    top: 100%;
+    pointer-events: none;
+    z-index: 15;
+    animation: float linear forwards;
+    will-change: transform;
+    color: var(--rose);
+    display: grid;
+    place-items: center;
+    width: 2.2em;
+    height: 2.2em;
+    background: rgba(255,255,255,.75);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(62,37,71,.15);
+    backdrop-filter: blur(4px);
+  }
+  @keyframes float {
+    to { transform: translateY(-120vh) rotate(360deg); }
+  }
+
+  /* ----- accessibility ----- */
+  button:focus-visible {
+    outline: 3px solid var(--rose);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .f { display: none; }
+  }
+
+  @media (max-width: 520px) {
+    h2 { margin: 56px 0 22px; }
+    .age div { width: 92px; height: 104px; }
+    .age b { font-size: 1.7rem; }
+    .wall { columns: 2 160px; column-gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<section id="start">
+  <div class="sparkle-row" aria-hidden="true">
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-star"></i>
+  </div>
+
+  <h2>A little surprise</h2>
+
+  <button id="hands" aria-label="Touch the baby hands to open the surprise">
+    <svg viewBox="0 0 320 200">
+      <defs>
+        <g id="h" fill="#ffc7b5" stroke="#e8937f" stroke-width="3">
+          <rect x="18" y="40" width="23" height="70" rx="11" transform="rotate(-18 30 100)"/>
+          <rect x="44" y="24" width="24" height="80" rx="12" transform="rotate(-5 56 100)"/>
+          <rect x="70" y="26" width="24" height="80" rx="12" transform="rotate(7 82 100)"/>
+          <rect x="94" y="46" width="22" height="66" rx="11" transform="rotate(20 105 105)"/>
+          <rect x="88" y="100" width="54" height="27" rx="13" transform="rotate(-22 95 115)"/>
+          <ellipse cx="68" cy="125" rx="50" ry="46"/>
+          <path d="M45 122q22-14 45 2M52 143q14 6 30 0" fill="none" stroke-linecap="round"/>
+        </g>
+      </defs>
+      <g class="hand"><use href="#h"/></g>
+      <g class="hand right"><use href="#h" transform="translate(320 0) scale(-1 1)"/></g>
+    </svg>
+  </button>
+
+  <p class="tap">
+    <i class="fa-solid fa-hand-pointer"></i>
+    Touch the tiny hands
+  </p>
+</section>
+
+<!-- MAIN -->
+<main id="main">
+  <p class="date">
+    <i class="fa-solid fa-baby"></i>
+    Welcome to the world
+  </p>
+
+  <h1>Ruah Ida Joy</h1>
+
+  <div class="icon-row" aria-hidden="true">
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-star"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-star"></i>
+  </div>
+
+  <div class="hero">
+    <div class="hero-badge" aria-hidden="true">
+      <i class="fa-solid fa-heart"></i>
+    </div>
+    <img id="heroImg" alt="Ruah Ida Joy">
+  </div>
+
+  <p class="date">
+    <i class="fa-solid fa-calendar-days"></i>
+    Born on Tuesday, 18 August 2026
+  </p>
+
+  <div class="age" id="age"></div>
+
+  <h2>Little moments</h2>
+  <div class="wall" id="wall"></div>
+
+  <h2>Our wish for you</h2>
+  <p class="wish">Dear Ruah, you came into our lives and filled every corner with joy. May you grow up healthy, loved and blessed, and may your smile always light up our home.</p>
+
+  <button class="more" id="again">
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
+    Celebrate again
+  </button>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="big">
+  <span class="close-hint" aria-hidden="true">
+    <i class="fa-solid fa-xmark"></i>
+  </span>
+  <img alt="Ruah, enlarged">
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="./assets/music.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  const base = 'https://pub-ff10cd0e2cf04a8e961ad8e5a92d6f03.r2.dev/ruha/';
+  const pics = [1, 2, 3, 4, 6, 7, 8, 9, 10].map(n => base + n + '.jpeg');
+  const $ = id => document.getElementById(id);
+
+  /* floating Font Awesome icons */
+  const floatIcons = [
+    'fa-solid fa-heart',
+    'fa-solid fa-star',
+    'fa-solid fa-baby',
+    'fa-solid fa-bottle-droplet',
+    'fa-solid fa-shapes',
+    'fa-solid fa-cloud',
+    'fa-solid fa-sun',
+    'fa-solid fa-moon',
+    'fa-solid fa-gem'
+  ];
+
+  function burst(n = 50) {
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('span');
+      e.className = 'f';
+      const icon = document.createElement('i');
+      icon.className = floatIcons[i % floatIcons.length];
+      e.appendChild(icon);
+      const size = 14 + Math.random() * 22;
+      e.style.cssText =
+        `left:${Math.random() * 92}vw;` +
+        `font-size:${size}px;` +
+        `animation-duration:${3 + Math.random() * 4}s;` +
+        `animation-delay:${Math.random() * 1.5}s;` +
+        `color:${['#e56b93', '#d4a24e', '#b79cf5', '#f3a6c0'][i % 4]};`;
+      e.onanimationend = () => e.remove();
+      document.body.appendChild(e);
+    }
+  }
+
+  /* hero slideshow with fade */
+  $('heroImg').src = pics[0];
+  let h = 0;
+  setInterval(() => {
+    const img = $('heroImg');
+    img.classList.add('fade');
+    setTimeout(() => {
+      img.src = pics[h = (h + 1) % pics.length];
+      img.classList.remove('fade');
+    }, 400);
+  }, 4000);
+
+  /* photo wall + lightbox */
+  const io = new IntersectionObserver(
+    entries => entries.forEach(x => {
+      if (x.isIntersecting) x.target.classList.add('in');
+    }),
+    { threshold: .12 }
+  );
+
+  pics.forEach((src, i) => {
+    const f = document.createElement('figure');
+    f.innerHTML =
+      `<img src="${src}" alt="Ruah photo ${i + 1}">` +
+      `<span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></span>`;
+    f.onclick = () => {
+      $('big').querySelector('img').src = src;
+      $('big').classList.add('on');
+    };
+    $('wall').appendChild(f);
+    io.observe(f);
+  });
+
+  $('big').onclick = () => $('big').classList.remove('on');
+
+  /* age calculation */
+  const born = new Date(2026, 7, 18);
+  const now = new Date();
+  let m = (now.getFullYear() - 2026) * 12 + now.getMonth() - 7;
+  if (now.getDate() < 18) m--;
+  const d = Math.floor((now - new Date(2026, 7 + m, 18)) / 864e5);
+  const total = Math.floor((now - born) / 864e5);
+
+  const ageIcons = ['fa-calendar', 'fa-sun', 'fa-clock'];
+  $('age').innerHTML = [[m, 'months'], [d, 'days'], [total, 'days old']]
+    .map(([v, l], i) =>
+      `<div><i class="fa-solid ${ageIcons[i]}"></i><b>${v}</b><span>${l}</span></div>`
+    ).join('');
+
+  /* start experience */
+  $('hands').onclick = () => {
+    const music = $('bgMusic');
+    if (music) {
+      music.play().catch(() => {});
+    }
+    burst(80);
+    $('start').classList.add('gone');
+    setTimeout(() => {
+      $('start').style.display = 'none';
+      $('main').classList.add('show');
+    }, 900);
+  };
+
+  $('again').onclick = () => burst(60);
+</script>
+</body>
+</html>
